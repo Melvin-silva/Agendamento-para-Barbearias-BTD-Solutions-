@@ -1,0 +1,43 @@
+@startuml
+title Lembrete e confirmação de presença (RF-03, RF-04 e RF-12) - v2
+autonumber
+
+participant "Agendador\n(tarefa a cada minuto)" as Job
+participant "LembreteServico" as Sis
+participant "WhatsApp\n(adaptador)" as WA
+actor Cliente
+actor Barbeiro
+
+== Quando faltam 24h ou menos (e mais de 2h) ==
+Job -> Sis : enviarLembretes()
+Sis -> Sis : busca agendamentos AGENDADO\nna janela (agora+2h, agora+24h]
+Sis -> WA : enviar(telefone, "Responda SIM ou NÃO")
+alt envio aceito
+  WA --> Sis : ok
+  Sis -> Sis : grava Lembrete(enviadoEm)\nstatus = AGUARDANDO_CONFIRMACAO
+  WA -> Cliente : mensagem de lembrete
+else WhatsApp fora do ar (RNF-08)
+  WA --> Sis : erro
+  Sis -> Sis : mantém AGENDADO\n(nova tentativa na próxima execução)
+end
+
+alt Cliente responde SIM
+  Cliente -> WA : "SIM"
+  WA -> Sis : webhook processarResposta(SIM)
+  Sis -> Sis : status = CONFIRMADO\nregistra respondidoEm
+  Sis -> WA : enviar("Horário confirmado!")
+  WA -> Cliente : confirmação
+else Cliente responde NÃO
+  Cliente -> WA : "NÃO"
+  WA -> Sis : webhook processarResposta(NÃO)
+  Sis -> Sis : status = CANCELADO\nhorário volta a ficar livre
+  Sis -> WA : enviar("Horário cancelado")
+  WA -> Cliente : aviso de cancelamento
+else Sem resposta até 2h antes
+  == Quando faltam 2h ou menos ==
+  Job -> Sis : liberarNaoConfirmados()
+  Sis -> Sis : status = LIBERADO\nhorário volta a ficar livre
+  Sis -> WA : enviar(barbeiro, "Horário liberado")
+  WA -> Barbeiro : aviso de liberação
+end
+@enduml

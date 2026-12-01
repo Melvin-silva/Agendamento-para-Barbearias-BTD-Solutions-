@@ -1,0 +1,31 @@
+@startuml
+title Estados da entidade Agendamento (v2)
+
+state "Aguardando confirmação" as AguardandoConfirmacao
+
+[*] --> Agendado : cliente marca com\nmais de 2h de antecedência
+[*] --> Confirmado : encaixe da recepção ou marcação\ncom 2h ou menos (RN-06)
+
+Agendado --> AguardandoConfirmacao : lembrete enviado\n(faltam 24h ou menos)
+AguardandoConfirmacao --> Confirmado : cliente responde SIM
+AguardandoConfirmacao --> Liberado : sem confirmação\nquando faltam 2h
+
+Agendado --> Cancelado : cliente cancela
+AguardandoConfirmacao --> Cancelado : cliente cancela\nou responde NÃO
+Confirmado --> Cancelado : cliente cancela
+
+Confirmado --> Concluido : barbeiro registra\no atendimento
+Confirmado --> Faltou : equipe registra a falta\n(depois do horário)
+Agendado --> Concluido : atendimento registrado\n(lembrete não pôde ser enviado)
+Agendado --> Faltou : falta registrada\n(lembrete não pôde ser enviado)
+
+Concluido --> [*]
+Faltou --> [*]
+Liberado --> [*]
+Cancelado --> [*]
+
+note right of Liberado
+  Liberado e Cancelado não ocupam
+  mais o horário (RN-01).
+end note
+@enduml

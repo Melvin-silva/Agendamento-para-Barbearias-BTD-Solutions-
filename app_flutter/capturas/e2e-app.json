@@ -1,0 +1,96 @@
+{
+  "quando": "2026-12-01T04:42:21.370Z",
+  "navegador": "Edg/158.0.4370.45",
+  "node": "v24.19.0",
+  "passos": [
+    {
+      "id": "APP-E2E.1",
+      "descricao": "conecta ao servidor e lista as barbearias cadastradas no banco (RNF-10)",
+      "resultado": "passou",
+      "evidencia": "capturas/01-escolher-barbearia.png"
+    },
+    {
+      "id": "APP-E2E.2",
+      "descricao": "tela de login da barbearia, com nome e cores vindos do servidor (RF-07, RF-08)",
+      "resultado": "passou",
+      "evidencia": "capturas/02-login-cliente.png"
+    },
+    {
+      "id": "APP-E2E.3",
+      "descricao": "cliente novo entra só com celular, nome e código; início com serviços e preços do servidor",
+      "resultado": "passou",
+      "evidencia": "capturas/03-cliente-inicio.png"
+    },
+    {
+      "id": "APP-E2E.4",
+      "descricao": "escolha de serviço, barbeiro, dia (qua 02) e horário livre do servidor (RF-01)",
+      "resultado": "passou",
+      "evidencia": "capturas/04-cliente-escolher-horario.png"
+    },
+    {
+      "id": "APP-E2E.5",
+      "descricao": "agendamento confirmado no app está gravado no banco do servidor (2026-12-02 09:00, AGENDADO)",
+      "resultado": "passou",
+      "evidencia": "capturas/06-cliente-agendado.png"
+    },
+    {
+      "id": "APP-E2E.6",
+      "descricao": "\"Meus horários\" vem do servidor, com próximos, histórico e cancelar (RF-12)",
+      "resultado": "passou",
+      "evidencia": "capturas/07-cliente-meus-horarios.png"
+    },
+    {
+      "id": "APP-E2E.7",
+      "descricao": "simulador de WhatsApp: o lembrete 24h antes chega e a resposta SIM confirma o horário no banco (RF-03)",
+      "resultado": "passou",
+      "evidencia": "capturas/08-whatsapp-lembrete-confirmado.png"
+    },
+    {
+      "id": "APP-E2E.8",
+      "descricao": "ao reabrir o app, o login continua salvo e o próximo horário aparece no início",
+      "resultado": "passou",
+      "evidencia": "capturas/09-inicio-com-proximo-horario.png"
+    },
+    {
+      "id": "APP-E2E.9",
+      "descricao": "\"Por dentro do app\": latência medida no servidor real, Cloud, Engenharia e Qualidade, diagramas",
+      "resultado": "passou",
+      "evidencia": "capturas/10-por-dentro-do-app.png"
+    },
+    {
+      "id": "APP-E2E.10",
+      "descricao": "dono entra pelo celular e vê a agenda de todos (RF-09)",
+      "resultado": "passou",
+      "evidencia": "capturas/15-dono-agenda.png"
+    },
+    {
+      "id": "APP-E2E.11",
+      "descricao": "encaixe, fechamento do dia com comissão e faltas calculados pelo servidor (RF-06, RF-10, RF-11)",
+      "resultado": "passou",
+      "evidencia": "capturas/17-dono-fechamento.png"
+    },
+    {
+      "id": "APP-E2E.12",
+      "descricao": "dono troca a cor no app; o servidor grava e o app inteiro muda de cor (RF-07)",
+      "resultado": "passou",
+      "evidencia": "capturas/19-dono-aparencia-salva.png"
+    },
+    {
+      "id": "APP-E2E.13",
+      "descricao": "barbeiro vê só a própria agenda e as próprias abas (RN-14)",
+      "resultado": "passou",
+      "evidencia": "capturas/20-barbeiro-agenda-propria.png"
+    },
+    {
+      "id": "APP-E2E.14",
+      "descricao": "sem servidor, o app avisa e funciona no modo demonstração (offline)",
+      "resultado": "passou",
+      "evidencia": "capturas/22-modo-demonstracao.png"
+    },
+    {
+      "id": "APP-E2E.15",
+      "descricao": "nenhum erro de JavaScript durante todo o roteiro",
+      "resultado": "passou"
+    }
+  ]
+}

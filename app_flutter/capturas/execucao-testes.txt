@@ -1,0 +1,48 @@
+Flutter: Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
+Data: 01/12/2026 01:42
+
+> flutter analyze
+Analyzing btd...                                                
+No issues found! (ran in 2.4s)
+
+> flutter test
+00:00 +0: loading test/api_repositorio_test.dart
+00:00 +0: test/api_repositorio_test.dart: APP-A01 lista serviços da barbearia (formato real da API)
+00:00 +1: test/api_repositorio_test.dart: APP-A02 agendar envia o token e o JSON esperado (RF-01)
+00:00 +2: test/api_repositorio_test.dart: APP-A03 erro da API vira ErroApi com a mensagem do servidor (RF-02)
+00:00 +3: test/api_repositorio_test.dart: APP-A04 sem conexão vira ErroApi de status 0
+00:00 +4: test/api_repositorio_test.dart: APP-A05 agenda da equipe com filtro e atendimento (RF-05, RF-09)
+00:00 +5: test/api_repositorio_test.dart: APP-A06 fechamento e faltas no formato da API (RF-06, RF-10)
+00:00 +6: test/api_repositorio_test.dart: APP-A07 login: pede código e verifica (RF-08)
+00:00 +7: test/api_repositorio_test.dart: APP-A08 simulador de WhatsApp: conversa, resposta SIM, relógio e rotina de lembretes (RF-03, RF-04)
+00:00 +8: test/demo_repositorio_test.dart: APP-D01 login do cliente por código; novo cliente precisa de nome (RF-08)
+00:00 +9: test/demo_repositorio_test.dart: APP-D02 telefone fora da equipe não recebe código
+00:00 +10: test/demo_repositorio_test.dart: APP-D03 agenda, impede conflito e aplica RN-06 (RF-01, RF-02)
+00:00 +11: test/demo_repositorio_test.dart: APP-D04 recusa horário passado, fora do expediente e fora da grade (RN-03)
+00:00 +12: test/demo_repositorio_test.dart: APP-D05 cliente cancela só o que é dele e antes do horário (RF-12)
+00:00 +13: test/demo_repositorio_test.dart: APP-D06 barbeiro vê só a própria agenda; atendente não registra atendimento (RF-09, RN-14)
+00:00 +14: test/regras_test.dart: APP-U01 comissão arredonda ao centavo (RN-09)
+00:00 +15: test/regras_test.dart: APP-U01 comissão arredonda ao centavo (RN-09)
+00:00 +16: test/regras_test.dart: APP-U01 comissão arredonda ao centavo (RN-09)
+00:00 +17: test/demo_repositorio_test.dart: APP-D09 histórico de faltas e aparência só para o dono (RF-10, RF-07, RN-16)
+00:00 +18: test/regras_test.dart: APP-U02 telefone brasileiro com DDD (RD-02)
+00:00 +19: test/regras_test.dart: APP-U03 com 2h ou menos o agendamento nasce confirmado (RN-06)
+00:00 +20: test/regras_test.dart: APP-U04 horários livres pulam o passado e os ocupados (RF-01, RN-01)
+00:00 +21: test/regras_test.dart: APP-U05 contraste WCAG da cor principal (RN-16)
+00:00 +22: test/regras_test.dart: APP-U06 datas, horas e reais em português
+00:00 +23: test/regras_test.dart: APP-U07 endereço do servidor é normalizado
+00:00 +24: test/telas_test.dart: APP-N01 conecta ao servidor e abre o login da barbearia (só há uma)
+00:01 +25: test/telas_test.dart: APP-N02 servidor fora do ar: mostra o erro e entra no modo demonstração
+00:02 +26: test/telas_test.dart: APP-N03 cliente entra, agenda em 2 passos e o agendamento fica gravado (RF-01, RNF-04)
+00:03 +27: test/telas_test.dart: APP-N04 o login continua valendo ao reabrir o app
+00:04 +28: test/telas_test.dart: APP-N05 cliente cancela pela lista de horários (RF-12)
+00:04 +29: test/telas_test.dart: APP-N06 horário ocupado por outra pessoa no meio do caminho volta para a escolha (E2 do UC-02)
+00:05 +30: test/telas_test.dart: APP-N07 barbeiro vê só a própria agenda e só as abas dele (RF-09, RN-14)
+00:06 +31: test/telas_test.dart: APP-N08 dono registra atendimento e vê fechamento e faltas (RF-05, RF-06, RF-10)
+00:06 +32: test/telas_test.dart: APP-N09 atendente faz encaixe e ele aparece na agenda (RF-11)
+00:07 +33: test/telas_test.dart: APP-N10 dono troca as cores e o app inteiro muda (RF-07)
+00:08 +34: test/telas_test.dart: APP-N11 sessão vencida no servidor leva de volta ao login
+00:09 +35: test/telas_test.dart: APP-N12 perfil: servidor e conexão, "Sobre o app" e sair
+00:10 +36: test/telas_test.dart: APP-N13 "Por dentro do app": disciplinas, assuntos e diagramas (conteúdo interdisciplinar)
+00:11 +37: test/telas_test.dart: APP-N14 login da equipe: troca para equipe, celulares de teste, menu e sair
+00:12 +38: All tests passed!

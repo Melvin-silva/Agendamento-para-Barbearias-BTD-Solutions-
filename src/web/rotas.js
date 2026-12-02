@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Rotas da API REST. Lista completa de endpoints: docs/api.md
+ * Rotas da API REST. Lista completa de endpoints: docs/09-api.md
  * Cada rota só traduz HTTP <-> serviço; as regras ficam em src/servicos.
  */
 

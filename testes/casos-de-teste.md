@@ -150,6 +150,8 @@ Cenário: em 01/12 Marcos (Cauã, 11:00, Corte), Paulo (Rafael, 11:00, Corte) e 
 | CT-RNF05.7 | RNF-05 | Rota inexistente | 404 JSON | ✅ Passou |
 | CT-RNF05.8 | RNF-05 | Erro interno com detalhe do banco | 500 sem o detalhe | ✅ Passou |
 | CT-RNF05.9 | RNF-05 | Modo demonstração desligado | Sem código na resposta; rotas `/demo` → 404 | ✅ Passou |
+| CT-RNF13.1 | RNF-13 | App Flutter (origem `http://localhost:5000`) faz o pré-voo `OPTIONS /api/agendamentos` pedindo `POST` com `authorization, content-type`; depois `GET /api/barbearias` | Pré-voo 204 com `Access-Control-Allow-Origin: *` e `Authorization` nos cabeçalhos permitidos; o `GET` também volta liberado | ✅ Passou |
+| CT-RNF13.2 | RNF-13 | CORS configurado só para `https://app.btd.com.br`; chamadas dessa origem e de `https://site-qualquer.com` | Origem da lista recebe `Access-Control-Allow-Origin` com ela mesma; a outra não recebe o cabeçalho | ✅ Passou |
 | CT-RNF02.1 | RNF-02 | `GET /api/saude` sem login | 200 `{status: "ok"}` | ✅ Passou |
 | CT-DEMO.1 | — | Rotas do simulador | Funcionam e validam entrada | ✅ Passou |
 

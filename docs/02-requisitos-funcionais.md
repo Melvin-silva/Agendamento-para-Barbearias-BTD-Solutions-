@@ -292,7 +292,7 @@ Funcionalidade: Identidade visual
 Funcionalidade: Login sem CPF
 
   Cenário: Primeiro acesso
-    Dado que o celular (81) 91111-0001 nunca usou o sistema
+    Dado que o celular (81) 98888-7777 nunca usou o sistema
     Quando o cliente pedir o código
     Então deve receber pelo WhatsApp um código de 6 dígitos válido por 5 minutos
     Quando informar o código e o nome "Marcos Oliveira"
@@ -409,10 +409,10 @@ Funcionalidade: Encaixe
 
 | Campo | Conteúdo |
 | --- | --- |
-| **Descrição** | O sistema deve permitir que o cliente cancele um agendamento seu, antes do horário de início, pela lista "Meus agendamentos" ou respondendo NÃO ao lembrete. O horário volta a ficar livre. |
+| **Descrição** | O sistema deve permitir que o cliente cancele um agendamento seu, antes do horário de início, pela tela "Meus horários" (aba **Horários**) ou respondendo NÃO ao lembrete. O horário volta a ficar livre. |
 | **Prioridade** | Should Have |
 | **Origem** | Modelagem (diagrama de estados, transição "cliente cancela") · SH-03, SH-01 |
-| **História / caso de uso** | US-11 |
+| **História / caso de uso** | US-11 · UC-13 Cancelar agendamento |
 | **Regras** | [RN-07](04-regras-de-negocio.md#rn-07), [RN-08](04-regras-de-negocio.md#rn-08) |
 | **Implementação** | `AgendaServico.cancelarPeloCliente()` · `LembreteServico.processarResposta()` |
 | **Testes** | CT-12.1 a CT-12.4, CT-02.6, CT-03.5, APP-E2E.6 |
@@ -442,7 +442,7 @@ Funcionalidade: Cancelamento
 | **Descrição** | O sistema deve permitir que o barbeiro (só nos próprios agendamentos), o atendente ou o dono registre que o cliente não compareceu, depois do horário marcado. Esse registro alimenta o histórico de faltas (RF-10). |
 | **Prioridade** | Should Have (sem ele o RF-10 não tem dados) |
 | **Origem** | Modelagem (diagrama de estados, transição "Confirmado → Faltou") · SH-01 |
-| **História / caso de uso** | US-12 |
+| **História / caso de uso** | US-12 · UC-14 Registrar falta |
 | **Regras** | [RN-11](04-regras-de-negocio.md#rn-11), [RN-14](04-regras-de-negocio.md#rn-14) |
 | **Implementação** | `EquipeServico.registrarFalta()` · botão **Faltou** na aba Agenda |
 | **Testes** | CT-13.1 a CT-13.3, CT-SIS.1 |

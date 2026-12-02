@@ -135,7 +135,7 @@ Convenções: datas e horas em texto `AAAA-MM-DD HH:MM` no fuso da barbearia (RD
 | `ux_agendamento_barbeiro_inicio_ativo` | `agendamento(barbeiro_id, inicio)` onde status ativo | Barreira contra duplicidade (RNF-07) e busca de conflito |
 | `ix_agendamento_barbearia_inicio` | `agendamento(barbearia_id, inicio)` | Agenda do dia, fechamento |
 | `ix_agendamento_status_inicio` | `agendamento(status, inicio)` | Rotina de lembretes e liberação |
-| `ix_agendamento_cliente` | `agendamento(cliente_id)` | Meus agendamentos, histórico de faltas |
+| `ix_agendamento_cliente` | `agendamento(cliente_id)` | Meus horários, histórico de faltas |
 | `ix_codigo_telefone` | `codigo_acesso(barbearia_id, telefone, criado_em)` | Login e limite de códigos por hora |
 | `ix_mensagem_telefone` | `mensagem_whatsapp(barbearia_id, telefone)` | Simulador de WhatsApp (app) |
 

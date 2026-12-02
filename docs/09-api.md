@@ -20,7 +20,7 @@ Erros sempre vêm no formato `{ "erro": "CODIGO", "mensagem": "texto para o usu�
 | Método | Rota | Descrição | Requisito |
 | --- | --- | --- | --- |
 | GET | `/api/saude` | Situação do sistema e hora atual (monitoramento) | RNF-02 |
-| GET | `/api/barbearias` | Lista de barbearias (nome e endereço curto) | — |
+| GET | `/api/barbearias` | Lista de barbearias (nome e `slug`) | — |
 | GET | `/api/barbearias/:slug` | Nome, logo, cores e expediente | RF-07 |
 | GET | `/api/barbearias/:slug/servicos` | Serviços com preço e duração | RF-01 |
 | GET | `/api/barbearias/:slug/barbeiros` | Barbeiros (só id e nome) | RF-01 |

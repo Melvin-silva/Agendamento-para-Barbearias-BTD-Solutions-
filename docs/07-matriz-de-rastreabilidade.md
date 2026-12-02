@@ -39,7 +39,7 @@ Os IDs de teste (CT-…) estão nos nomes dos testes automatizados e no [catálo
 | RNF-08 | [Seq. 04 (alt falha)](../modelagem/04-sequencia-lembrete-whatsapp.puml) · [Atividades 6.2](../modelagem/06-diagrama-de-atividades.md) | `try/catch` em `lembreteServico.js` e `agendador.js` | CT-RNF08.1–08.3, CT-U08 | ✅ |
 | RNF-09 | [Classes 08](../modelagem/08-diagrama-de-classes.md) | Camadas; `regras.js`; injeção em `app.js` | Limite de cobertura no `package.json` | ✅ |
 | RNF-10 | [DER](../modelagem/07-modelo-de-dados.md) | Multi-inquilino por `barbearia_id` | Testes com 2 barbearias; CT-DEMO.2 | ✅ |
-| RNF-11 | [Implantação](../modelagem/10-arquitetura.md#102-diagrama-de-implantação) | `node:sqlite`; `package.json` (`engines`) | GitHub Actions (Ubuntu/Windows × Node 22/24) | ✅ local · ⏳ CI após push |
+| RNF-11 | [Implantação](../modelagem/10-arquitetura.md#102-diagrama-de-implantação) | `node:sqlite`; `package.json` (`engines`) | GitHub Actions (Ubuntu/Windows × Node 22/24) | ✅ (CI verde no GitHub Actions) |
 | RNF-12 | — | `app_flutter` (um código para Android, iOS e web) | APP-N01–N14 (480 px) · APP-E2E (390 px) · CT-RNF12.1 (manual) | ✅ web · ⏳ Android/iPhone |
 | RNF-13 | [Classes: CanalWhatsApp](../modelagem/08-diagrama-de-classes.md) · [Componentes](../modelagem/10-arquitetura.md) | `whatsappSimulado.js`; webhook com token | CT-03.8, CT-RNF08.* | ✅ |
 | RNF-14 | — | `cores.js`; rótulos nos formulários | CT-U04, CT-07.3 | ✅ |
@@ -53,7 +53,7 @@ Os IDs de teste (CT-…) estão nos nomes dos testes automatizados e no [catálo
 
 ## 7.3 Aplicativo (Flutter): a interface do sistema
 
-O app em [`app_flutter/`](../app_flutter/README.md) é a interface do sistema para clientes e equipe e usa a API do servidor (decisão D-08 da [arquitetura](08-arquitetura.md#83-decisões-de-arquitetura)), então implementa os requisitos com as regras do servidor. Os testes APP-* estão no [catálogo de casos de teste](../testes/casos-de-teste.md#4-aplicativo-flutter).
+O app em [`app_flutter/`](../app_flutter/README.md) é a interface do sistema para clientes e equipe e usa a API do servidor (decisão D-08 da [arquitetura](08-arquitetura.md#83-decisões-de-arquitetura)), então implementa os requisitos com as regras do servidor. Os testes APP-* estão no [catálogo de casos de teste](../testes/casos-de-teste.md#4-testes-do-aplicativo-flutter).
 
 | Req. | Tela do app | Código (Dart) | API usada | Testes |
 | --- | --- | --- | --- | --- |
@@ -61,19 +61,19 @@ O app em [`app_flutter/`](../app_flutter/README.md) é a interface do sistema pa
 | RF-01, RNF-04 | Aba **Agendar** → Confirmar (login + 2 telas) | `telas/cliente/agendar_aba.dart`, `confirmar_tela.dart` | `GET …/horarios`, `POST /agendamentos` | APP-N03, APP-A02, APP-E2E.4, APP-E2E.5 |
 | RF-02 / RN-01 | Horário ocupado não aparece; conflito volta à escolha | `confirmar_tela.dart` | resposta 409 `HORARIO_OCUPADO` | APP-N06, APP-A03, APP-D03 |
 | RF-05 | Agenda → **Atendido** (valor) | `telas/equipe/abas.dart` | `POST …/atendimento` | APP-N08, APP-A05, APP-D07 |
-| RF-06 | Aba **Fechamento** | `abas.dart` | `GET /painel/fechamento` | APP-N08, APP-A06, APP-E2E.10 |
-| RF-07 | Aba **Aparência**; tema do app inteiro | `abas.dart`, `tema.dart` | `PUT /painel/aparencia` | APP-N10, APP-E2E.11 |
-| RF-09 / RN-14 | Abas do painel por perfil | `painel_tela.dart` | `GET /painel/agenda` | APP-N07, APP-D06, APP-E2E.12 |
-| RF-10 / RN-12 | Aba **Faltas** | `abas.dart` | `GET /painel/faltas` | APP-N08, APP-A06, APP-E2E.10 |
+| RF-06 | Aba **Fechamento** | `abas.dart` | `GET /painel/fechamento` | APP-N08, APP-A06, APP-E2E.11 |
+| RF-07 | Aba **Aparência**; tema do app inteiro | `abas.dart`, `tema.dart` | `PUT /painel/aparencia` | APP-N10, APP-E2E.12 |
+| RF-09 / RN-14 | Abas do painel por perfil | `painel_tela.dart` | `GET /painel/agenda` | APP-N07, APP-D06, APP-E2E.10, APP-E2E.13 |
+| RF-10 / RN-12 | Aba **Faltas** | `abas.dart` | `GET /painel/faltas` | APP-N08, APP-A06, APP-E2E.11 |
 | RF-11 | Aba **Encaixe** | `abas.dart` | `POST /painel/encaixes` | APP-N09, APP-D08 |
 | RF-12 | Aba **Horários** → **Cancelar** | `telas/cliente/horarios_aba.dart` | `POST /agendamentos/:id/cancelar` | APP-N05, APP-D05, APP-E2E.6 |
 | RF-13 | Agenda → **Faltou** | `abas.dart` | `POST …/falta` | APP-D07 |
-| RNF-06 | Login salvo; sessão vencida volta ao login; sair | `estado.dart`, `perfil_aba.dart` | `GET /eu` | APP-N04, APP-N11, APP-N12, APP-E2E.7 |
-| RNF-08 | Servidor fora do ar → modo demonstração | `abertura_tela.dart`, `demo_repositorio.dart` | — | APP-N02, APP-A04, APP-E2E.13 |
+| RNF-06 | Login salvo; sessão vencida volta ao login; sair | `estado.dart`, `perfil_aba.dart` | `GET /eu` | APP-N04, APP-N11, APP-N12, APP-E2E.8 |
+| RNF-08 | Servidor fora do ar → modo demonstração | `abertura_tela.dart`, `demo_repositorio.dart` | — | APP-N02, APP-A04, APP-E2E.14 |
 | RF-03 / RF-04 | **Simulador de WhatsApp**: lembrete 24h antes, resposta SIM/NÃO, relógio adiantado | `telas/whatsapp_tela.dart`, `dados/simulador_whatsapp.dart` | `/api/demo/whatsapp`, `/api/demo/rotinas/executar` | APP-A08, APP-E2E.7 |
 | RNF-10 | Escolha entre as barbearias do servidor | `escolher_barbearia_tela.dart` | `GET /barbearias` | APP-E2E.1 |
 | RNF-13 | Acesso à API de outra origem | `api_repositorio.dart` | CORS | CT-RNF13.1, CT-RNF13.2 |
-| Conteúdo interdisciplinar | **Por dentro do app**: Cloud, Engenharia, Qualidade e diagramas; latência medida | `telas/por_dentro/*`, `conteudo/por_dentro.dart` | `GET /saude` (latência) | APP-N13, APP-E2E.8 |
+| Conteúdo interdisciplinar | **Por dentro do app**: Cloud, Engenharia, Qualidade e diagramas; latência medida | `telas/por_dentro/*`, `conteudo/por_dentro.dart` | `GET /saude` (latência) | APP-N13, APP-E2E.9 |
 
 ## 7.4 Cobertura da rastreabilidade
 

@@ -19,7 +19,7 @@
 | US-09 | Como **dono da barbearia**, quero ver o histórico de faltas de cada cliente, para decidir caso a caso se quero atendê-lo. | RF-10 |
 | US-10 | Como **atendente da recepção**, quero encaixar na agenda um cliente que ligou ou chegou na porta, para que ele também fique registrado e não haja conflito. | RF-11 |
 | US-11 | Como **cliente da barbearia**, quero cancelar meu horário pelo sistema ou respondendo NÃO ao lembrete, para liberar a vaga quando eu não puder ir. | RF-12 |
-| US-12 | Como **barbeiro ou atendente**, quero registrar quando o cliente não aparece, para que o histórico de faltas seja confiável. | RF-13 |
+| US-12 | Como **barbeiro, atendente ou dono**, quero registrar quando o cliente não aparece, para que o histórico de faltas seja confiável. | RF-13 |
 
 ## 6.2 Avaliação INVEST
 

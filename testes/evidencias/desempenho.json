@@ -1,0 +1,19 @@
+{
+  "requisito": "RNF-01",
+  "metaServidorP95Ms": 200,
+  "node": "v24.19.0",
+  "plataforma": "win32 x64",
+  "agendamentosNoMes": 500,
+  "agendaDoDia": {
+    "repeticoes": 200,
+    "mediaMs": 3.71,
+    "p95Ms": 5.49,
+    "maximoMs": 8
+  },
+  "horariosLivres": {
+    "repeticoes": 200,
+    "mediaMs": 2.22,
+    "p95Ms": 2.96,
+    "maximoMs": 10.56
+  }
+}

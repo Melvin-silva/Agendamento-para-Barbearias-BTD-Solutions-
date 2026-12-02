@@ -1,0 +1,66 @@
+{
+  "data": "2026-11-30T23:33:40.200Z",
+  "mutantes": 7,
+  "equivalentes": 1,
+  "mortos": 6,
+  "escorePercentual": 100,
+  "resultados": [
+    {
+      "id": "M1",
+      "regra": "RN-01 / RF-02",
+      "descricao": "Verificação de conflito sempre diz \"livre\"",
+      "arquivo": "src/repositorios/agendamentoRepositorio.js",
+      "testesQueFalharam": 2,
+      "resultado": "morto"
+    },
+    {
+      "id": "M2",
+      "regra": "RN-06",
+      "descricao": "Limite de 2h com \"<\" em vez de \"<=\"",
+      "arquivo": "src/servicos/agendaServico.js",
+      "testesQueFalharam": 3,
+      "resultado": "morto"
+    },
+    {
+      "id": "M3",
+      "regra": "RN-09",
+      "descricao": "Comissão arredondada para baixo em vez de para o centavo mais próximo",
+      "arquivo": "src/utils/dinheiro.js",
+      "testesQueFalharam": 1,
+      "resultado": "morto"
+    },
+    {
+      "id": "M4",
+      "regra": "RN-14 / RF-09",
+      "descricao": "Barbeiro deixa de ser filtrado para a própria agenda",
+      "arquivo": "src/servicos/equipeServico.js",
+      "testesQueFalharam": 1,
+      "resultado": "morto"
+    },
+    {
+      "id": "M5",
+      "regra": "RN-13 / RNF-03",
+      "descricao": "Código de acesso não expira",
+      "arquivo": "src/servicos/autenticacaoServico.js",
+      "testesQueFalharam": 1,
+      "resultado": "morto"
+    },
+    {
+      "id": "M6",
+      "regra": "RN-05 / RNF-08",
+      "descricao": "Liberação também atinge agendamentos sem lembrete (AGENDADO)",
+      "arquivo": "src/repositorios/agendamentoRepositorio.js",
+      "testesQueFalharam": 0,
+      "resultado": "equivalente",
+      "observacao": "A gravação só muda o status se ele ainda for AGUARDANDO_CONFIRMACAO (atualizarStatus com status esperado), então o defeito na consulta não tem efeito: é um mutante equivalente, não uma falha dos testes."
+    },
+    {
+      "id": "M7",
+      "regra": "RN-05 / RF-04",
+      "descricao": "Libera o horário quando faltam 24h, e não 2h",
+      "arquivo": "src/servicos/lembreteServico.js",
+      "testesQueFalharam": 1,
+      "resultado": "morto"
+    }
+  ]
+}

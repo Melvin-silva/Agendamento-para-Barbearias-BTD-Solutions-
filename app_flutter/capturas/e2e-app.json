@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-01T04:42:21.370Z",
+  "quando": "2026-12-02T02:04:28.225Z",
   "navegador": "Edg/158.0.4370.45",
   "node": "v24.19.0",
   "passos": [
@@ -23,13 +23,13 @@
     },
     {
       "id": "APP-E2E.4",
-      "descricao": "escolha de serviço, barbeiro, dia (qua 02) e horário livre do servidor (RF-01)",
+      "descricao": "escolha de serviço, barbeiro, dia (qui 03) e horário livre do servidor (RF-01)",
       "resultado": "passou",
       "evidencia": "capturas/04-cliente-escolher-horario.png"
     },
     {
       "id": "APP-E2E.5",
-      "descricao": "agendamento confirmado no app está gravado no banco do servidor (2026-12-02 09:00, AGENDADO)",
+      "descricao": "agendamento confirmado no app está gravado no banco do servidor (2026-12-03 09:00, AGENDADO)",
       "resultado": "passou",
       "evidencia": "capturas/06-cliente-agendado.png"
     },
@@ -53,39 +53,39 @@
     },
     {
       "id": "APP-E2E.9",
-      "descricao": "\"Por dentro do app\": latência medida no servidor real, Cloud, Engenharia e Qualidade, diagramas",
+      "descricao": "servidor e conexão: \"Testar conexão\" mede o tempo de resposta do servidor real",
       "resultado": "passou",
-      "evidencia": "capturas/10-por-dentro-do-app.png"
+      "evidencia": "capturas/10-servidor-testar-conexao.png"
     },
     {
       "id": "APP-E2E.10",
       "descricao": "dono entra pelo celular e vê a agenda de todos (RF-09)",
       "resultado": "passou",
-      "evidencia": "capturas/15-dono-agenda.png"
+      "evidencia": "capturas/12-dono-agenda.png"
     },
     {
       "id": "APP-E2E.11",
       "descricao": "encaixe, fechamento do dia com comissão e faltas calculados pelo servidor (RF-06, RF-10, RF-11)",
       "resultado": "passou",
-      "evidencia": "capturas/17-dono-fechamento.png"
+      "evidencia": "capturas/14-dono-fechamento.png"
     },
     {
       "id": "APP-E2E.12",
       "descricao": "dono troca a cor no app; o servidor grava e o app inteiro muda de cor (RF-07)",
       "resultado": "passou",
-      "evidencia": "capturas/19-dono-aparencia-salva.png"
+      "evidencia": "capturas/16-dono-aparencia-salva.png"
     },
     {
       "id": "APP-E2E.13",
       "descricao": "barbeiro vê só a própria agenda e as próprias abas (RN-14)",
       "resultado": "passou",
-      "evidencia": "capturas/20-barbeiro-agenda-propria.png"
+      "evidencia": "capturas/17-barbeiro-agenda-propria.png"
     },
     {
       "id": "APP-E2E.14",
       "descricao": "sem servidor, o app avisa e funciona no modo demonstração (offline)",
       "resultado": "passou",
-      "evidencia": "capturas/22-modo-demonstracao.png"
+      "evidencia": "capturas/19-modo-demonstracao.png"
     },
     {
       "id": "APP-E2E.15",

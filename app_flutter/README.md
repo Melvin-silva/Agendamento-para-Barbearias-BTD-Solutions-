@@ -30,8 +30,7 @@ Abertura ──► Escolher barbearia ──► Login (cliente ou equipe)
   Área do cliente (abas embaixo)                     Painel da equipe (abas por perfil)
   Início · Agendar · Horários · Perfil               Agenda · Encaixe · Fechamento · Faltas · Aparência
      │        │                                         │
-     │        └► Confirmar ─► Horário marcado           └► Menu: Por dentro do app · WhatsApp · Servidor · Sobre · Sair
-     └► Por dentro do app ─► Nuvem e redes / Engenharia / Qualidade ─► Diagrama (zoom)
+              └► Confirmar ─► Horário marcado           └► Menu: Servidor e conexão · WhatsApp · Sobre · Sair
 ```
 
 | Para o cliente | Para a equipe |
@@ -40,24 +39,26 @@ Abertura ──► Escolher barbearia ──► Login (cliente ou equipe)
 | **Início**: próximo horário, atalhos, serviços com preço e a equipe | **Agenda do dia**: o barbeiro vê só a dele; registrar **atendido** (com valor) ou **falta** |
 | **Agendar** em 2 passos: serviço, barbeiro, dia e horário livre → confirmar | **Encaixe** de cliente que ligou ou chegou na porta |
 | **Horários**: próximos e histórico, com **cancelar** | **Fechamento do dia** com comissão por barbeiro |
-| **Perfil**: dados, área da equipe, servidor, sobre e sair | **Faltas**: histórico com taxa e meta · **Aparência**: cores da barbearia |
+| **Perfil**: dados, área da equipe, servidor e conexão, sobre e sair | **Faltas**: histórico com taxa e meta · **Aparência**: cores da barbearia |
 
 **Simulador de WhatsApp** (Perfil ou menu da equipe, com o servidor ligado): mostra o código de acesso e o lembrete que o sistema enviou, deixa responder **SIM** ou **NÃO** e adiantar o relógio para demonstrar o lembrete 24h antes e a liberação do horário (RF-03 e RF-04).
 
 O login fica salvo no aparelho. **Servidor fora do ar?** O app avisa e oferece o **modo demonstração**: funciona sem internet, com dados de exemplo e as mesmas regras do servidor.
 
-### Conteúdo interdisciplinar: "Por dentro do app"
+### Conteúdo interdisciplinar (item 3.4)
 
-A área **Por dentro do app** (na tela de login, no início do cliente, no perfil e no menu da equipe) explica **como este próprio sistema** usa o conteúdo das disciplinas integradas:
+O app não tem telas de texto explicando matéria: cada assunto das disciplinas integradas virou uma **funcionalidade** que o app usa de verdade.
 
-| Seção | Disciplina | Assuntos |
-| --- | --- | --- |
-| **Nuvem e redes** | Redes de Computadores · Cloud Computing | Cliente e servidor · endereços, portas e DNS · HTTP e API REST (métodos e códigos) · IaaS, PaaS e SaaS · várias barbearias num servidor (multi-inquilino) · disponibilidade e falhas · segurança na rede (HTTPS, token, CORS) |
-| **Engenharia de software** | Engenharia e Qualidade de Software | Requisitos funcionais · regras de negócio · histórias de usuário · modelagem UML · arquitetura em camadas · rastreabilidade |
-| **Qualidade de software** | Engenharia e Qualidade de Software | ISO/IEC 25010 · pirâmide de testes · métricas medidas · defeitos encontrados · integração contínua |
-| **Diagramas do projeto** | Engenharia de Software | 7 diagramas UML com zoom: arquitetura, casos de uso, domínio, dados (DER), estados, sequências |
-
-Ela também mostra a **conexão real do aparelho** (servidor, protocolo) e **mede o tempo de resposta** (latência) do servidor.
+| Disciplina | Assunto | Funcionalidade no app | Onde ver |
+| --- | --- | --- | --- |
+| Redes de Computadores (Cloud Computing) | **SaaS (software como serviço) e multi-inquilino** | Várias barbearias usam o mesmo servidor, cada uma com os próprios clientes, agenda e cores. Nenhuma instala nada: só usa o app. | Tela **Escolher barbearia** · Perfil → **Trocar de barbearia** · painel → **Aparência** |
+| Redes de Computadores (Cloud Computing) | **Cliente-servidor e API REST** | O app não guarda a agenda: pede tudo ao servidor por HTTP/JSON. O horário marcado no celular do cliente aparece na hora na agenda da equipe. | Agendar no cliente e abrir a **Agenda** da equipe |
+| Redes de Computadores | **Endereço, porta, protocolo e latência** | Trocar o endereço do servidor (IP e porta) e **Testar conexão**: mede o tempo de resposta e mostra se é HTTP ou HTTPS. | Perfil → **Servidor e conexão** |
+| Cloud Computing | **Disponibilidade e tolerância a falhas** | Se o servidor não responde em 8 s, o app avisa e oferece o **modo demonstração**, que continua funcionando sem rede. | Desligar o servidor e abrir o app |
+| Redes (segurança) | **Autenticação por token** | Login com código de 6 dígitos; o servidor devolve um token com validade. Se ele vence, o app volta sozinho para o login. | Tela de **login** |
+| Engenharia de Software | **Requisitos e regras de negócio** | Cada tela implementa um requisito (RF-01 a RF-13): conflito de horário, agenda por perfil, encaixe, fechamento com comissão. | Todas as telas |
+| Qualidade de Software (ISO/IEC 25010) | **Usabilidade e acessibilidade** | Agendar em até 3 telas; o app recusa uma cor da barbearia sem contraste mínimo de 4,5:1. | **Agendar** · **Aparência** |
+| Qualidade de Software | **Testes** | 38 testes automáticos do app e 15 verificações de ponta a ponta com o servidor real (seção "Testes e qualidade"). | Pasta `test/` e `capturas/` |
 
 ## Como executar
 
@@ -114,7 +115,7 @@ flutter test      # 38 testes: regras, acesso à API, simulador de WhatsApp, mod
 | `test/regras_test.dart` | Regras de negócio e formatação |
 | `test/api_repositorio_test.dart` | Chamadas à API: endereço, token, JSON enviado, leitura das respostas, erros e falta de conexão |
 | `test/demo_repositorio_test.dart` | O modo offline segue as mesmas regras e erros do servidor |
-| `test/telas_test.dart` | Telas e navegação: login, agendamento, login salvo, cancelamento, conflito, equipe por perfil, encaixe, aparência, sessão vencida, perfil, "Por dentro do app" |
+| `test/telas_test.dart` | Telas e navegação: login, agendamento, login salvo, cancelamento, conflito, equipe por perfil, encaixe, aparência, sessão vencida, perfil, teste de conexão |
 
 Também há o **teste de ponta a ponta com o servidor real** (`testes/e2e/app.e2e.js`, na raiz do repositório). Ele sobe o servidor Node, usa o app no navegador e confere no banco que o agendamento feito no app foi gravado. Resultado em [`capturas/e2e-app.json`](capturas/e2e-app.json) (15 de 15, incluindo o lembrete pelo WhatsApp) e saída dos testes em [`capturas/execucao-testes.txt`](capturas/execucao-testes.txt).
 
@@ -127,7 +128,6 @@ lib/
 ├── rotas.dart                 # nomes das rotas e para onde ir ao abrir
 ├── config.dart                # endereço padrão do servidor
 ├── estado.dart                # conexão, barbearia escolhida e logins salvos no aparelho
-├── conteudo/por_dentro.dart   # textos de "Por dentro do app" (Cloud, Engenharia, Qualidade)
 ├── dados/
 │   ├── repositorio.dart       # contrato único de acesso aos dados
 │   ├── api_repositorio.dart   # implementação que chama a API do servidor (http)
@@ -137,11 +137,9 @@ lib/
 ├── telas/
 │   ├── abertura, escolher_barbearia, login, configuracoes, sobre
 │   ├── cliente/               # abas Início, Agendar, Horários, Perfil + confirmar e sucesso
-│   ├── equipe/                # painel e abas por perfil
-│   └── por_dentro/            # seções e diagramas
+│   └── equipe/                # painel e abas por perfil
 ├── util/formato.dart          # datas, horas e reais em português
 └── widgets/                   # componentes visuais reutilizados
-assets/diagramas/              # 7 diagramas UML do projeto (imagens)
 test/                          # testes automatizados
 capturas/                      # capturas de tela do app com o servidor real
 ```
@@ -154,11 +152,9 @@ capturas/                      # capturas de tela do app com o servidor real
 | Escolher barbearia | Login | Início do cliente | Agendar (1/2) |
 | ![](capturas/05-cliente-confirmar.png) | ![](capturas/06-cliente-agendado.png) | ![](capturas/07-cliente-meus-horarios.png) | ![](capturas/08-whatsapp-lembrete-confirmado.png) |
 | Confirmar (2/2) | Horário marcado | Meus horários | Lembrete no WhatsApp + SIM |
-| ![](capturas/09-inicio-com-proximo-horario.png) | ![](capturas/10-por-dentro-do-app.png) | ![](capturas/11-por-dentro-nuvem.png) | ![](capturas/12-diagrama-arquitetura.png) |
-| Próximo horário | Por dentro do app | Nuvem e redes | Diagrama |
-| ![](capturas/13-por-dentro-qualidade.png) | ![](capturas/14-login-equipe.png) | ![](capturas/15-dono-agenda.png) | ![](capturas/16-dono-encaixe.png) |
-| Qualidade | Login da equipe | Agenda (dono) | Encaixe |
-| ![](capturas/17-dono-fechamento.png) | ![](capturas/18-dono-faltas.png) | ![](capturas/19-dono-aparencia-salva.png) | ![](capturas/20-barbeiro-agenda-propria.png) |
-| Fechamento | Faltas | Aparência | Agenda (barbeiro) |
-| ![](capturas/21-servidor-fora-do-ar.png) | ![](capturas/22-modo-demonstracao.png) | | |
-| Servidor fora do ar | Modo demonstração | | |
+| ![](capturas/09-inicio-com-proximo-horario.png) | ![](capturas/10-servidor-testar-conexao.png) | ![](capturas/11-login-equipe.png) | ![](capturas/12-dono-agenda.png) |
+| Próximo horário | Testar conexão | Login da equipe | Agenda (dono) |
+| ![](capturas/13-dono-encaixe.png) | ![](capturas/14-dono-fechamento.png) | ![](capturas/15-dono-faltas.png) | ![](capturas/16-dono-aparencia-salva.png) |
+| Encaixe | Fechamento | Faltas | Aparência |
+| ![](capturas/17-barbeiro-agenda-propria.png) | ![](capturas/18-servidor-fora-do-ar.png) | ![](capturas/19-modo-demonstracao.png) | |
+| Agenda (barbeiro) | Servidor fora do ar | Modo demonstração | |

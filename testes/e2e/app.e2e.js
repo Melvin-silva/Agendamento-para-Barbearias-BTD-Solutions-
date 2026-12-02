@@ -177,13 +177,29 @@ async function principal() {
     await aguardar('Passo 1 de 2');
     await clicar('Corte + barba');
     await clicar('Cauã');
-    const amanha = new Date();
-    amanha.setDate(amanha.getDate() + 1);
-    const dd = String(amanha.getDate()).padStart(2, '0');
-    const dia = (await textos()).find((t) => new RegExp(`^(seg|ter|qua|qui|sex|sáb|dom)\\s+${dd}$`).test(t));
-    await clicar(dia);
-    await aguardar(':00');
-    const horario = (await textos()).find((t) => /^\d\d:\d\d$/.test(t));
+    // O passo 7 adianta o relógio 22 h e o lembrete sai quando faltam de 2 h a 24 h.
+    // Por isso o horário precisa estar entre 24 h e 46 h à frente: amanhã, depois da hora atual;
+    // se amanhã não houver (teste rodando à noite), depois de amanhã, de manhã.
+    const agora = new Date();
+    const minutosAgora = agora.getHours() * 60 + agora.getMinutes();
+    let amanha, dd, dia, horario;
+    for (const somar of [1, 2]) {
+      amanha = new Date(agora);
+      amanha.setDate(agora.getDate() + somar);
+      dd = String(amanha.getDate()).padStart(2, '0');
+      dia = (await textos()).find((t) => new RegExp(`^(seg|ter|qua|qui|sex|sáb|dom)\\s+${dd}$`).test(t));
+      if (!dia) continue;
+      await clicar(dia);
+      await esperar(1500);
+      horario = (await textos()).find((t) => {
+        if (!/^\d\d:\d\d$/.test(t)) return false;
+        const minutos = Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+        const faltam = somar * 24 * 60 + minutos - minutosAgora;
+        return faltam > 24 * 60 + 30 && faltam < 46 * 60 - 30;
+      });
+      if (horario) break;
+    }
+    assert.ok(horario, 'nenhum horário livre entre 24 h e 46 h à frente');
     await clicar(horario);
     img = await foto('04-cliente-escolher-horario');
     ok('APP-E2E.4', `escolha de serviço, barbeiro, dia (${dia.replace(/\s+/, ' ')}) e horário livre do servidor (RF-01)`, { evidencia: img });
@@ -238,47 +254,36 @@ async function principal() {
     img = await foto('09-inicio-com-proximo-horario');
     ok('APP-E2E.8', 'ao reabrir o app, o login continua salvo e o próximo horário aparece no início', { evidencia: img });
 
-    // ---------------- Por dentro do app (conteúdo das disciplinas integradas)
-    await clicar('Por dentro do app');
-    await aguardar('Nuvem e redes');
-    await clicar('Medir tempo de resposta');
-    await aguardar('Latência média');
-    img = await foto('10-por-dentro-do-app');
-    await clicar('Nuvem e redes');
-    await aguardar('Cliente e servidor');
-    await foto('11-por-dentro-nuvem');
-    await clicar('Ver diagrama');
-    await aguardar('Use dois dedos para ampliar');
-    await foto('12-diagrama-arquitetura');
-    await clicar('Back');
-    await clicar('Back');
-    await clicar('Qualidade de software');
-    await aguardar('ISO/IEC 25010');
-    await foto('13-por-dentro-qualidade');
-    ok('APP-E2E.9', '"Por dentro do app": latência medida no servidor real, Cloud, Engenharia e Qualidade, diagramas', { evidencia: img });
-    await clicar('Back');
+    // ---------------- Servidor e conexão: testar a conexão com o servidor na nuvem
+    await clicar('Perfil');
+    await clicar('Servidor e conexão');
+    await aguardar('Conectado ao servidor');
+    await clicar('Testar conexão');
+    await aguardar('média de 5 pedidos');
+    img = await foto('10-servidor-testar-conexao');
+    ok('APP-E2E.9', 'servidor e conexão: "Testar conexão" mede o tempo de resposta do servidor real', { evidencia: img });
     await clicar('Back');
 
     // ---------------- Equipe
     await clicar('Perfil');
     await clicar('Área da equipe');
     await aguardar('Entrar na área da equipe');
-    await foto('14-login-equipe');
+    await foto('11-login-equipe');
     await login('81900000001');
     await aguardar('Ricardo Lima · Dono');
     await aguardar('Agenda de');
-    img = await foto('15-dono-agenda');
+    img = await foto('12-dono-agenda');
     ok('APP-E2E.10', 'dono entra pelo celular e vê a agenda de todos (RF-09)', { evidencia: img });
 
     await clicar('Encaixe');
     await aguardar('Para clientes que ligaram');
-    await foto('16-dono-encaixe');
+    await foto('13-dono-encaixe');
     await clicar('Fechamento');
     await aguardar('Fica para a barbearia');
-    img = await foto('17-dono-fechamento');
+    img = await foto('14-dono-fechamento');
     await clicar('Faltas');
     await aguardar('Meta');
-    await foto('18-dono-faltas');
+    await foto('15-dono-faltas');
     ok('APP-E2E.11', 'encaixe, fechamento do dia com comissão e faltas calculados pelo servidor (RF-06, RF-10, RF-11)', { evidencia: img });
 
     await clicar('Aparência');
@@ -286,7 +291,7 @@ async function principal() {
     await clicar('Cor #14532d');
     await clicar('Salvar aparência');
     await aguardar('Aparência salva');
-    img = await foto('19-dono-aparencia-salva');
+    img = await foto('16-dono-aparencia-salva');
     const publico = await api('/barbearias/barbearia-do-caua');
     assert.equal(publico.corPrimaria, '#14532d');
     ok('APP-E2E.12', 'dono troca a cor no app; o servidor grava e o app inteiro muda de cor (RF-07)', { evidencia: img });
@@ -298,7 +303,7 @@ async function principal() {
     await aguardar('Agenda de');
     const naTela = await textos();
     assert.ok(!naTela.some((t) => t.includes('Faltas')), 'barbeiro não deveria ver a aba de faltas');
-    img = await foto('20-barbeiro-agenda-propria');
+    img = await foto('17-barbeiro-agenda-propria');
     ok('APP-E2E.13', 'barbeiro vê só a própria agenda e as próprias abas (RN-14)', { evidencia: img });
 
     // ---------------- Servidor fora do ar → modo demonstração
@@ -308,10 +313,10 @@ async function principal() {
     await pagina.evaluate(() => localStorage.clear());
     await abrir();
     await aguardar('Não foi possível conectar ao servidor', 20000);
-    img = await foto('21-servidor-fora-do-ar');
+    img = await foto('18-servidor-fora-do-ar');
     await clicar('Usar modo demonstração');
     await aguardar('Modo demonstração');
-    img = await foto('22-modo-demonstracao');
+    img = await foto('19-modo-demonstracao');
     ok('APP-E2E.14', 'sem servidor, o app avisa e funciona no modo demonstração (offline)', { evidencia: img });
 
     assert.deepEqual(erros, [], `erros de JavaScript: ${erros.join(' | ')}`);

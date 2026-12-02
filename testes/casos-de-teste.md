@@ -173,7 +173,7 @@ O app Flutter (versão web) roda no Microsoft Edge em tamanho de celular (390 px
 | APP-E2E.3 a .6 | Login por código, agendamento em 2 passos **gravado no banco**, "Meus horários" com cancelar | ✅ Passou |
 | APP-E2E.7 | Simulador de WhatsApp: relógio +22 h, lembrete 24h antes chega, resposta SIM → **CONFIRMADO no banco** | ✅ Passou |
 | APP-E2E.8 | Login salvo ao reabrir o app; próximo horário no início | ✅ Passou |
-| APP-E2E.9 | "Por dentro do app": latência medida no servidor real, seções e diagrama | ✅ Passou |
+| APP-E2E.9 | Servidor e conexão: "Testar conexão" mede o tempo de resposta do servidor real | ✅ Passou |
 | APP-E2E.10 a .13 | Dono: agenda, encaixe, fechamento, faltas, aparência gravada no servidor; barbeiro: só a própria agenda | ✅ Passou |
 | APP-E2E.14 | Servidor desligado → modo demonstração | ✅ Passou |
 | APP-E2E.15 | Nenhum erro de JavaScript | ✅ Passou |
@@ -247,7 +247,7 @@ Testes em [`app_flutter/test`](../app_flutter/test), rodados com `flutter test` 
 | APP-N10 | RF-07 | Dono troca as cores e o tema do app muda | ✅ Passou |
 | APP-N11 | RNF-06 | Sessão vencida no servidor leva ao login | ✅ Passou |
 | APP-N12 | RNF-06 | Perfil: servidor e conexão, sobre o app e sair | ✅ Passou |
-| APP-N13 | Conteúdo interdisciplinar | "Por dentro do app": latência, seções de Cloud, Engenharia e Qualidade, diagrama com zoom | ✅ Passou |
+| APP-N13 | Conteúdo interdisciplinar | Servidor e conexão: "Testar conexão" mostra o tempo de resposta (média de 5 pedidos) e o protocolo | ✅ Passou |
 | APP-N14 | RF-08, RF-09 | Login da equipe: troca de cliente para equipe, celulares de teste, menu e sair | ✅ Passou |
 
 ### 4.5 Análise estática

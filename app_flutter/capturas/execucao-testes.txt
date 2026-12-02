@@ -1,9 +1,9 @@
-Flutter: Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
-Data: 01/12/2026 01:42
+Flutter: 3.50.1 • channel stable • https://github.com/flutter/flutter.git
+Data: 01/12/2026 23:05
 
 > flutter analyze
 Analyzing btd...                                                
-No issues found! (ran in 2.4s)
+No issues found! (ran in 1.6s)
 
 > flutter test
 00:00 +0: loading test/api_repositorio_test.dart
@@ -21,10 +21,10 @@ No issues found! (ran in 2.4s)
 00:00 +11: test/demo_repositorio_test.dart: APP-D04 recusa horário passado, fora do expediente e fora da grade (RN-03)
 00:00 +12: test/demo_repositorio_test.dart: APP-D05 cliente cancela só o que é dele e antes do horário (RF-12)
 00:00 +13: test/demo_repositorio_test.dart: APP-D06 barbeiro vê só a própria agenda; atendente não registra atendimento (RF-09, RN-14)
-00:00 +14: test/regras_test.dart: APP-U01 comissão arredonda ao centavo (RN-09)
-00:00 +15: test/regras_test.dart: APP-U01 comissão arredonda ao centavo (RN-09)
-00:00 +16: test/regras_test.dart: APP-U01 comissão arredonda ao centavo (RN-09)
-00:00 +17: test/demo_repositorio_test.dart: APP-D09 histórico de faltas e aparência só para o dono (RF-10, RF-07, RN-16)
+00:00 +14: test/demo_repositorio_test.dart: APP-D07 atendimento calcula comissão e entra no fechamento (RF-05, RF-06)
+00:00 +15: test/demo_repositorio_test.dart: APP-D08 encaixe já nasce confirmado e respeita conflito (RF-11)
+00:00 +16: test/demo_repositorio_test.dart: APP-D09 histórico de faltas e aparência só para o dono (RF-10, RF-07, RN-16)
+00:00 +17: test/regras_test.dart: APP-U01 comissão arredonda ao centavo (RN-09)
 00:00 +18: test/regras_test.dart: APP-U02 telefone brasileiro com DDD (RD-02)
 00:00 +19: test/regras_test.dart: APP-U03 com 2h ou menos o agendamento nasce confirmado (RN-06)
 00:00 +20: test/regras_test.dart: APP-U04 horários livres pulam o passado e os ocupados (RF-01, RN-01)
@@ -33,16 +33,16 @@ No issues found! (ran in 2.4s)
 00:00 +23: test/regras_test.dart: APP-U07 endereço do servidor é normalizado
 00:00 +24: test/telas_test.dart: APP-N01 conecta ao servidor e abre o login da barbearia (só há uma)
 00:01 +25: test/telas_test.dart: APP-N02 servidor fora do ar: mostra o erro e entra no modo demonstração
-00:02 +26: test/telas_test.dart: APP-N03 cliente entra, agenda em 2 passos e o agendamento fica gravado (RF-01, RNF-04)
+00:01 +26: test/telas_test.dart: APP-N03 cliente entra, agenda em 2 passos e o agendamento fica gravado (RF-01, RNF-04)
 00:03 +27: test/telas_test.dart: APP-N04 o login continua valendo ao reabrir o app
-00:04 +28: test/telas_test.dart: APP-N05 cliente cancela pela lista de horários (RF-12)
+00:03 +28: test/telas_test.dart: APP-N05 cliente cancela pela lista de horários (RF-12)
 00:04 +29: test/telas_test.dart: APP-N06 horário ocupado por outra pessoa no meio do caminho volta para a escolha (E2 do UC-02)
 00:05 +30: test/telas_test.dart: APP-N07 barbeiro vê só a própria agenda e só as abas dele (RF-09, RN-14)
-00:06 +31: test/telas_test.dart: APP-N08 dono registra atendimento e vê fechamento e faltas (RF-05, RF-06, RF-10)
+00:05 +31: test/telas_test.dart: APP-N08 dono registra atendimento e vê fechamento e faltas (RF-05, RF-06, RF-10)
 00:06 +32: test/telas_test.dart: APP-N09 atendente faz encaixe e ele aparece na agenda (RF-11)
 00:07 +33: test/telas_test.dart: APP-N10 dono troca as cores e o app inteiro muda (RF-07)
-00:08 +34: test/telas_test.dart: APP-N11 sessão vencida no servidor leva de volta ao login
-00:09 +35: test/telas_test.dart: APP-N12 perfil: servidor e conexão, "Sobre o app" e sair
-00:10 +36: test/telas_test.dart: APP-N13 "Por dentro do app": disciplinas, assuntos e diagramas (conteúdo interdisciplinar)
-00:11 +37: test/telas_test.dart: APP-N14 login da equipe: troca para equipe, celulares de teste, menu e sair
-00:12 +38: All tests passed!
+00:07 +34: test/telas_test.dart: APP-N11 sessão vencida no servidor leva de volta ao login
+00:08 +35: test/telas_test.dart: APP-N12 perfil: servidor e conexão, "Sobre o app" e sair
+00:09 +36: test/telas_test.dart: APP-N13 servidor e conexão: testar a conexão mede o tempo de resposta (nuvem)
+00:09 +37: test/telas_test.dart: APP-N14 login da equipe: troca para equipe, celulares de teste, menu e sair
+00:09 +38: All tests passed!

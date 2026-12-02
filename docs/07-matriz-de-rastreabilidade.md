@@ -73,7 +73,7 @@ O app em [`app_flutter/`](../app_flutter/README.md) é a interface do sistema pa
 | RF-03 / RF-04 | **Simulador de WhatsApp**: lembrete 24h antes, resposta SIM/NÃO, relógio adiantado | `telas/whatsapp_tela.dart`, `dados/simulador_whatsapp.dart` | `/api/demo/whatsapp`, `/api/demo/rotinas/executar` | APP-A08, APP-E2E.7 |
 | RNF-10 | Escolha entre as barbearias do servidor | `escolher_barbearia_tela.dart` | `GET /barbearias` | APP-E2E.1 |
 | RNF-13 | Acesso à API de outra origem | `api_repositorio.dart` | CORS | CT-RNF13.1, CT-RNF13.2 |
-| Conteúdo interdisciplinar | **Por dentro do app**: Cloud, Engenharia, Qualidade e diagramas; latência medida | `telas/por_dentro/*`, `conteudo/por_dentro.dart` | `GET /saude` (latência) | APP-N13, APP-E2E.9 |
+| Conteúdo interdisciplinar | Assuntos das disciplinas como funcionalidades: várias barbearias no mesmo servidor (SaaS), **Testar conexão** (tempo de resposta e protocolo), modo demonstração quando o servidor cai | `telas/escolher_barbearia_tela.dart`, `telas/configuracoes_tela.dart`, `estado.dart` | `GET /saude` (tempo de resposta) | APP-N13, APP-E2E.9 |
 
 ## 7.4 Cobertura da rastreabilidade
 

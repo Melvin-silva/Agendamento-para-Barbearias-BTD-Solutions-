@@ -9,7 +9,7 @@ Sistema de agendamento para pequenas barbearias: um **aplicativo em Flutter** pa
 - O sistema manda um lembrete pelo WhatsApp 24h antes, pedindo confirmação, e libera o horário que não for confirmado até 2h antes.
 - A equipe tem agenda por perfil, encaixe, registro de atendimento e de falta, fechamento do dia com comissão e histórico de faltas.
 - Várias barbearias usam o mesmo sistema, cada uma com seus dados isolados e com o próprio logo e cores.
-- O cliente e a equipe usam o **aplicativo em Flutter** ([`app_flutter/`](app_flutter/README.md)): login, área do cliente com abas (início, agendar, horários, perfil), painel da equipe, simulador de WhatsApp e a área **"Por dentro do app"**. Sem servidor, o app funciona em modo demonstração.
+- O cliente e a equipe usam o **aplicativo em Flutter** ([`app_flutter/`](app_flutter/README.md)): login, área do cliente com abas (início, agendar, horários, perfil), painel da equipe, servidor e conexão (com teste de conexão) e simulador de WhatsApp. Sem servidor, o app funciona em modo demonstração.
 
 **Projeto Integrador — Engenharia e Qualidade de Software (ADSM04A)**
 FICR · 2026.2 · Prof. Ronierison Maciel

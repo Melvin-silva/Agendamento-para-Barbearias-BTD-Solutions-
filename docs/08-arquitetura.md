@@ -8,7 +8,7 @@ Um **aplicativo Flutter** (a interface) e um **servidor** Node.js em camadas, nu
 
 | Camada | Pasta | Responsabilidade |
 | --- | --- | --- |
-| Apresentação (app) | `app_flutter` | Aplicativo Flutter/Dart do cliente e da equipe: login, área do cliente com abas, painel da equipe, simulador de WhatsApp e "Por dentro do app". Conversa com o servidor só pela API REST; sem servidor, entra em modo demonstração (ver D-08). |
+| Apresentação (app) | `app_flutter` | Aplicativo Flutter/Dart do cliente e da equipe: login, área do cliente com abas, painel da equipe, servidor e conexão e simulador de WhatsApp. Conversa com o servidor só pela API REST; sem servidor, entra em modo demonstração (ver D-08). |
 | Web (API REST) | `src/web` | Rotas Express, autenticação, permissões por perfil, cabeçalhos de segurança e tradução de erros para HTTP. Não tem regra de negócio. |
 | Serviços (regras de negócio) | `src/servicos`, `src/dominio` | Casos de uso: agendar, lembrar, liberar, registrar atendimento etc. Parâmetros das regras em `src/dominio/regras.js`, máquina de estados em `src/dominio/statusAgendamento.js`. |
 | Repositórios (dados) | `src/repositorios` | Todo o SQL do sistema, sempre parametrizado e sempre filtrado pela barbearia. |
@@ -62,7 +62,7 @@ src/
 
 app_flutter/               # o app: interface do sistema (ver app_flutter/README.md)
 ├── lib/dados/             # contrato Repositorio: ApiRepositorio (servidor) e DemoRepositorio (offline)
-├── lib/telas/             # login, cliente, equipe, simulador de WhatsApp e "Por dentro do app"
+├── lib/telas/             # login, cliente, equipe, servidor e conexão, simulador de WhatsApp
 └── test/                  # testes de regras, API e telas
 ```
 

@@ -53,15 +53,18 @@ class _ConfiguracoesTelaState extends State<ConfiguracoesTela> {
         padding: const EdgeInsets.all(16),
         children: [
           Card(
-            child: ListTile(
-              leading: Icon(estado.offline ? Icons.cloud_off : Icons.cloud_done),
-              title: Text(!estado.conectado
-                  ? 'Desconectado'
-                  : estado.offline
-                      ? 'Modo demonstração (sem servidor)'
-                      : 'Conectado ao servidor'),
-              subtitle: Text(estado.offline ? 'Os dados ficam só neste aparelho.' : estado.servidor),
-            ),
+            child: Column(children: [
+              ListTile(
+                leading: Icon(estado.offline ? Icons.cloud_off : Icons.cloud_done),
+                title: Text(!estado.conectado
+                    ? 'Desconectado'
+                    : estado.offline
+                        ? 'Modo demonstração (sem servidor)'
+                        : 'Conectado ao servidor'),
+                subtitle: Text(estado.offline ? 'Os dados ficam só neste aparelho.' : estado.servidor),
+              ),
+              if (estado.conectado && !estado.offline) const _TesteDeConexao(),
+            ]),
           ),
           const SizedBox(height: 16),
           TextField(
@@ -102,4 +105,76 @@ class _ConfiguracoesTelaState extends State<ConfiguracoesTela> {
       ),
     );
   }
+}
+
+/// Testa a conexão com o servidor: faz 5 pedidos e mostra o tempo de resposta e o protocolo.
+class _TesteDeConexao extends StatefulWidget {
+  const _TesteDeConexao();
+
+  @override
+  State<_TesteDeConexao> createState() => _TesteDeConexaoState();
+}
+
+class _TesteDeConexaoState extends State<_TesteDeConexao> {
+  List<int>? _medidas;
+  bool _testando = false;
+  String? _erro;
+
+  Future<void> _testar() async {
+    final repo = EstadoEscopo.ler(context).repositorio;
+    setState(() {
+      _testando = true;
+      _erro = null;
+    });
+    final medidas = <int>[];
+    try {
+      for (var i = 0; i < 5; i++) {
+        final relogio = Stopwatch()..start();
+        await repo.agora();
+        medidas.add(relogio.elapsedMilliseconds);
+      }
+      if (mounted) setState(() => _medidas = medidas);
+    } catch (e) {
+      if (mounted) setState(() => _erro = mensagemDeErro(e));
+    } finally {
+      if (mounted) setState(() => _testando = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final servidor = EstadoEscopo.of(context).servidor;
+    final medidas = _medidas;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (medidas != null) ...[
+          _linha('Tempo de resposta', '${(medidas.reduce((a, b) => a + b) / medidas.length).toStringAsFixed(0)} ms '
+              '(média de ${medidas.length} pedidos)'),
+          _linha('Protocolo', servidor.startsWith('https') ? 'HTTPS (cifrado)' : 'HTTP'),
+          const SizedBox(height: 8),
+        ],
+        if (_erro != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(_erro!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+          ),
+        OutlinedButton.icon(
+          onPressed: _testando ? null : _testar,
+          icon: _testando
+              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+              : const Icon(Icons.speed),
+          label: const Text('Testar conexão'),
+        ),
+      ]),
+    );
+  }
+
+  Widget _linha(String rotulo, String valor) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(width: 140, child: Text(rotulo, style: const TextStyle(color: Color(0xFFA1A1AA)))),
+          Expanded(child: Text(valor, style: const TextStyle(fontWeight: FontWeight.w600))),
+        ]),
+      );
 }

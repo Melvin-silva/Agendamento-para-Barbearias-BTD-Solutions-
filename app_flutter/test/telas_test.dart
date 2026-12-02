@@ -281,36 +281,13 @@ void main() {
     expect(estado.cliente, isNull);
   });
 
-  testWidgets('APP-N13 "Por dentro do app": disciplinas, assuntos e diagramas (conteúdo interdisciplinar)',
-      (tester) async {
+  testWidgets('APP-N13 servidor e conexão: testar a conexão mede o tempo de resposta (nuvem)', (tester) async {
     await abrirApp(tester);
-    await tocar(tester, find.text('Por dentro do app')); // já na tela de login
+    await tocar(tester, find.text('Servidor')); // na tela de login
     expect(find.text('Conectado ao servidor'), findsOneWidget);
-    expect(find.text('Nuvem e redes'), findsOneWidget);
-    expect(find.text('Engenharia de software'), findsOneWidget);
-    expect(find.text('Qualidade de software'), findsOneWidget);
-
-    await tocar(tester, find.text('Medir tempo de resposta'));
-    expect(find.textContaining('5 pedidos'), findsOneWidget);
-
-    await tocar(tester, find.text('Nuvem e redes'));
-    expect(find.text('Redes de Computadores · Cloud Computing'), findsOneWidget);
-    expect(find.text('Cliente e servidor'), findsOneWidget);
-    await tocar(tester, find.text('Modelos de serviço: IaaS, PaaS e SaaS'));
-    expect(find.textContaining('Software como serviço'), findsOneWidget);
-    await tocar(tester, find.text('Ver diagrama: Arquitetura do sistema'));
-    expect(find.byType(InteractiveViewer), findsOneWidget);
-    await voltar(tester);
-    await voltar(tester);
-
-    await tocar(tester, find.text('Qualidade de software'));
-    expect(find.text('ISO/IEC 25010'), findsOneWidget);
-    await voltar(tester);
-
-    await tocar(tester, find.text('Diagramas do projeto'));
-    expect(find.byType(Image), findsWidgets);
-    await tocar(tester, find.text('Estados do agendamento'));
-    expect(naBarra('Estados do agendamento'), findsOneWidget);
+    await tocar(tester, find.text('Testar conexão'));
+    expect(find.textContaining('média de 5 pedidos'), findsOneWidget);
+    expect(find.text('HTTP'), findsOneWidget);
   });
 
   testWidgets('APP-N14 login da equipe: troca para equipe, celulares de teste, menu e sair', (tester) async {
@@ -322,7 +299,7 @@ void main() {
     await fazerLogin(tester, '81900000003'); // Rafael, já com "Sou da equipe" escolhido
     expect(naBarra('Rafael Costa · Barbeiro'), findsOneWidget);
     await tocar(tester, find.byTooltip('Menu'));
-    expect(find.text('Por dentro do app'), findsOneWidget);
+    expect(find.text('Servidor e conexão'), findsOneWidget);
     await tocar(tester, find.text('Sair da conta'));
     expect(find.text('Entrar na área da equipe'), findsOneWidget);
   });

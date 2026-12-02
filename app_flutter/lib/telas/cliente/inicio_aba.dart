@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:btd_barbearia/dados/modelos.dart';
 import 'package:btd_barbearia/estado.dart';
-import 'package:btd_barbearia/rotas.dart';
 import 'package:btd_barbearia/tema.dart';
 import 'package:btd_barbearia/telas/cliente/cliente_tela.dart';
 import 'package:btd_barbearia/util/formato.dart';
@@ -75,9 +74,9 @@ class InicioAba extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: _Atalho(
-                    icone: Icons.auto_awesome_rounded,
-                    texto: 'Por dentro do app',
-                    aoTocar: () => Navigator.pushNamed(context, Rotas.porDentro),
+                    icone: Icons.person_rounded,
+                    texto: 'Meu perfil',
+                    aoTocar: () => ClienteTela.irPara(context, AbaCliente.perfil),
                   ),
                 ),
               ]),

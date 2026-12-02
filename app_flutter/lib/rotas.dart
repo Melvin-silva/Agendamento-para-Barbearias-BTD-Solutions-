@@ -9,7 +9,6 @@ abstract final class Rotas {
   static const login = '/entrar';
   static const cliente = '/cliente';
   static const painel = '/equipe';
-  static const porDentro = '/por-dentro';
   static const configuracoes = '/configuracoes';
   static const sobre = '/sobre';
   static const whatsapp = '/whatsapp';

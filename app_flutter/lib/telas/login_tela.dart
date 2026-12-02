@@ -102,11 +102,6 @@ class _LoginTelaState extends State<LoginTela> {
                 const SizedBox(height: 8),
                 Wrap(alignment: WrapAlignment.center, children: [
                   TextButton.icon(
-                    onPressed: () => Navigator.pushNamed(context, Rotas.porDentro),
-                    icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-                    label: const Text('Por dentro do app'),
-                  ),
-                  TextButton.icon(
                     style: TextButton.styleFrom(foregroundColor: Paleta.textoSecundario),
                     onPressed: () => Navigator.pushNamed(context, Rotas.configuracoes),
                     icon: const Icon(Icons.dns_rounded, size: 18),

@@ -20,7 +20,7 @@ FICR · 2026.2 · Prof. Ronierison Maciel
 | --- | --- |
 | Diego Henrique | [@DiegoHOMoraes](https://github.com/DiegoHOMoraes) |
 | Melvin Silva | [@Melvin-silva](https://github.com/Melvin-silva) |
-| Adriano Augusto | _(preencher)_ |
+| Adriano Augusto | [@augustoadriano021](https://github.com/augustoadriano021) |
 
 ## Índice dos artefatos
 
